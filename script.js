@@ -1,6 +1,13 @@
 function inputBanyakData() {
+    let nama = document.getElementById("nama").value;
     let jumlahPilihan = document.getElementById("jumlah").value;
     let container = document.getElementById("pilihan-container");
+
+    // Error handling untuk input kosong 
+    if (!nama || !jumlahPilihan || jumlahPilihan <= 0) {
+        alert("Mohon masukkan nama dan jumlah pilihan yang valid!");
+        return;
+    }
 
     container.innerHTML = "";
 
@@ -27,6 +34,14 @@ function inputBanyakData() {
 function buatRadio() {
     let container = document.getElementById("radio-container");
     let inputs = container.querySelectorAll(".pilihan-text");
+
+    // Validasi apakah semua input teks pilihan sudah diisi 
+    for (let input of inputs) {
+        if (!input.value) {
+            alert("Semua teks pilihan harus diisi!");
+            return;
+        }
+    }
 
     container.innerHTML = "";
     container.style.marginTop = "20px";
@@ -89,8 +104,16 @@ function outputData() {
     let radios = document.getElementsByName("pilihan");
     let pilihanDipilih = "";
 
+    // Pattern matching email sederhana 
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Format email tidak valid (contoh: nama@domain.com)!");
+        return;
+    }
+
     for (let i = 0; i < radios.length; i++) {
-        if (radios[i].ariaChecked) {
+        if (radios[i].checked) {
             pilihanDipilih = radios[i].value;
         }
     }
