@@ -1,0 +1,32 @@
+body {
+    align-items: center;
+    position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+.container {
+    width: 400px;
+    display: grid;
+    margin: 60px auto;
+    padding: 30px;
+    border: 1px solid black;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.button button {
+    width: 80px;
+}
+
+#pilihan-container,
+#radio-container,
+#email-container {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
