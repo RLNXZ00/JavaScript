@@ -30,3 +30,18 @@ body {
     gap: 15px;
     margin-top: 20px;
 }
+
+#radio-container,
+#email-container {
+    grid-column: span 2;
+    display: block;
+    margin-top: 20px;
+}
+
+#output {
+    grid-column: span 2;
+    margin-top: 15px auto;
+    padding: 10px;
+    border: 1px solid black;
+    min-height: 50px;
+}

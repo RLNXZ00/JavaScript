@@ -9,6 +9,11 @@ function inputBanyakData() {
         return;
     }
 
+    if (isNaN(jumlahPilihan) || jumlahPilihan <= 0) {
+        alert("Masukkan jumlah pilihan berupa angka dan lebih dari 0!");
+        return;
+    }
+
     container.innerHTML = "";
 
     for (let i = 0; i < jumlahPilihan; i++) {
@@ -16,6 +21,7 @@ function inputBanyakData() {
         label.textContent = "Pilihan " + (i + 1) + " : ";
 
         let input = document.createElement("input");
+        input.className = "pilihan-text"; 
         input.type = "text";
         input.placeholder = "<Teks Pilihan " + (i + 1) + ">";
 
@@ -26,75 +32,94 @@ function inputBanyakData() {
     let button = document.createElement("button");
     button.textContent = "OK";
     button.style.width = "80px";
-    button.onclick = buatRadio;
+    button.onclick = cekPilihan;
 
     container.appendChild(button);
 }
 
-function buatRadio() {
-    let container = document.getElementById("radio-container");
-    let inputs = container.querySelectorAll(".pilihan-text");
+function cekPilihan() {
+    let inputs = document.querySelectorAll(".pilihan-text");
 
-    // Validasi apakah semua input teks pilihan sudah diisi 
-    for (let input of inputs) {
-        if (!input.value) {
-            alert("Semua teks pilihan harus diisi!");
+    for (let i = 0; i < inputs.length; i++) {
+        if (inputs[i].value.trim() === "") {
+            alert("Semua pilihan harus diisi!");
             return;
         }
     }
 
-    container.innerHTML = "";
-    container.style.marginTop = "20px";
+    buatRadio();
+}
+
+function buatRadio() {
+    let containerInput = document.getElementById("pilihan-container");
+    let inputs = containerInput.querySelectorAll(".pilihan-text");
+    let containerRadio = document.getElementById("radio-container");
+
+    containerRadio.innerHTML = "";
+    containerRadio.style.marginTop = "20px";
 
     let labelPilihan = document.createElement("label");
     labelPilihan.textContent = "Pilihan : ";
-    labelPilihan.style.color = "blue";
 
-    container.appendChild(labelPilihan);
-    container.appendChild(document.createElement("br"));
+    containerRadio.appendChild(labelPilihan);
+    containerRadio.appendChild(document.createElement("br"));
 
     inputs.forEach((input, index) => {
+        let row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.alignItems = "center";
+        row.style.gap = "10px";
+        row.style.margin = "5px 0";
+
         let radio = document.createElement("input");
         radio.type = "radio";
         radio.name = "pilihan";
         radio.value = input.value;
+        radio.id = "radio-" + index;
 
-        let text = document.textContent("span");
-        text.textContent = " " + input.value;
-        container.appendChild(radio);
-        container.appendChild(text);
-        container.appendChild(document.createElement("br"));
+        let label = document.createElement("label");
+        label.setAttribute("for", "radio-" + index);
+        label.textContent = input.value;
+
+        row.appendChild(radio);
+        row.appendChild(label);
+        containerRadio.appendChild(row);
     });
 
     let button = document.createElement("button");
     button.textContent = "OK";
     button.style.width = "80px";
+    button.style.marginTop = "10px";
     button.onclick = inputValidasiDataDanEmail;
 
-    container.appendChild(button);
+    containerRadio.appendChild(button);
 }
 
 function inputValidasiDataDanEmail() {
-    let container = document.getElementById("validasi-email-container");
+    let container = document.getElementById("email-container");
 
     container.innerHTML = "";
     container.style.marginTop = "20px";
 
     let label = document.createElement("label");
     label.textContent = "Email :";
+    label.style.marginRight = "15px";
 
     let input = document.createElement("input");
     input.type = "text";
     input.id = "email";
     input.placeholder = "<teks Email@domain.com>";
+    input.style.marginRight = "15px";
 
     let button = document.createElement("button");
     button.textContent = "OK";
     button.style.width = "80px";
+    button.style.marginTop = "20px";
     button.onclick = outputData;
 
     container.appendChild(label);
     container.appendChild(input);
+    container.appendChild(document.createElement("br"));
     container.appendChild(button);
 }
 
@@ -121,12 +146,12 @@ function outputData() {
     let inputs = document.querySelectorAll("#pilihan-container input");
     let daftarPilihan = [];
     inputs.forEach(input => {
-        daftarPilihan.push(input.value + ", ");
+        daftarPilihan.push(input.value);
     });
 
     let jumlah = daftarPilihan.length;
 
     document.getElementById("output").innerHTML =
-        "Hallo, nama saya " + nama + "email " + email + " saya mempunyai sejumlah " + jumlah
-        + "pilihan yaitu " + daftarPilihan + " dan saya memilih " + pilihanDipilih;
+        "Hallo, nama saya " + nama + ", email " + email + ", saya mempunyai sejumlah " + jumlah
+        + " pilihan yaitu " + daftarPilihan.join(", ") + ", dan saya memilih " + pilihanDipilih;
 }
